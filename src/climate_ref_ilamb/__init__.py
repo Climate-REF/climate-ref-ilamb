@@ -14,8 +14,6 @@ from typing import TYPE_CHECKING
 
 import pooch
 import yaml
-from loguru import logger
-
 from climate_ref_core.dataset_registry import (
     DATASET_URL,
     dataset_registry_manager,
@@ -23,6 +21,8 @@ from climate_ref_core.dataset_registry import (
     validate_registry_cache,
 )
 from climate_ref_core.providers import DiagnosticProvider
+from loguru import logger
+
 from climate_ref_ilamb.standard import ILAMBStandard
 
 if TYPE_CHECKING:

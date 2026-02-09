@@ -1,8 +1,6 @@
 from pathlib import Path
 
 import pytest
-from climate_ref_ilamb import provider
-
 from climate_ref.testing import TestCaseRunner, validate_result
 from climate_ref_core.diagnostics import Diagnostic
 from climate_ref_core.testing import (
@@ -11,6 +9,8 @@ from climate_ref_core.testing import (
     collect_test_case_params,
     load_datasets_from_yaml,
 )
+
+from climate_ref_ilamb import provider
 
 
 @pytest.fixture(scope="session")
@@ -80,16 +80,16 @@ def test_validate_test_case_regression(
         test_case_name,
     )
 
-    if not paths.catalog.exists():
-        pytest.skip(f"No catalog file for {diagnostic.slug}/{test_case_name}")
-    if not paths.regression.exists():
-        pytest.skip(f"No regression data for {diagnostic.slug}/{test_case_name}")
-
     validator = RegressionValidator(
         diagnostic=diagnostic,
         test_case_name=test_case_name,
         test_data_dir=provider_test_data_dir,
     )
+
+    if not paths.catalog.exists():
+        pytest.skip(f"No catalog file for {diagnostic.slug}/{test_case_name}")
+    if not validator.has_regression_data():
+        pytest.skip(f"No regression data for {diagnostic.slug}/{test_case_name}")
 
     definition = validator.load_regression_definition(tmp_path / diagnostic.slug / test_case_name)
     validator.validate(definition)
